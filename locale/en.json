@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Douyin Tide",
+    "description": "Plug Douyin into DSH: search, work detail, comments, creator profiles, discover feed, image/video work publishing over CDP (dry-run default; local files must be regular files under dataDir/imageRoots/videoRoots), interactions (off by default), patrol with history/memory/diary, model route auto-discovery (https public hosts only), risk cooldown, master pause / quiet hours and responsible-session wake channel. Master pause only pauses auto patrol/wake delivery and does not block manual writes."
+  }
+}

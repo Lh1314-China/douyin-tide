@@ -1,0 +1,80 @@
+{
+  "name": "douyin-tide",
+  "version": "0.1.0",
+  "description": "抖音潮 —— 把抖音接进 DSH：搜索、视频/图文作品详情、评论、博主、发现流、图文与视频作品发布（CDP，默认干跑）、点赞/收藏/评论（默认关）、巡检历史/记忆/日记、模型线路自动发现、风控熔断、总闸/静默时段与负责会话唤醒；专用 Edge profile 与调试端口，零 npm 依赖。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.jpg",
+    "./package.json": "./package.json"
+  },
+  "icon": "./icon.jpg",
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.jpg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    },
+    "compatibility": {
+      "dsh": ">=0.2.1-rc.2 <0.5.0",
+      "node": ">=22",
+      "profiles": [
+        "desktop",
+        "web"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.1-rc.2 <0.5.0"
+  },
+  "author": "Lh1314-China",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "douyin",
+    "douyin-api",
+    "douyin-tide",
+    "cdp",
+    "publish",
+    "search",
+    "comment",
+    "user",
+    "login",
+    "patrol",
+    "diary",
+    "memory",
+    "wake",
+    "ai",
+    "llm",
+    "qwen",
+    "zhipu"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lh1314-China/douyin-tide.git"
+  },
+  "homepage": "https://github.com/Lh1314-China/douyin-tide#readme",
+  "bugs": {
+    "url": "https://github.com/Lh1314-China/douyin-tide/issues"
+  }
+}

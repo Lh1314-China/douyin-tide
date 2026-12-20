@@ -1,0 +1,4 @@
+- insert:
+    - id: douyin-tide
+      name: douyin-tide
+      config: {}
