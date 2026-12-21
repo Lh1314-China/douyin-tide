@@ -457,13 +457,13 @@ export function apply(ctx, config) {
   register({
     name: 'dy_post_image',
     description:
-      '发一条抖音图文作品。默认干跑（dry=true，只做本地校验不发布、不开页面）；真实发布需 dry:false + confirm:true，且面板「写闸门」已打开（allowWrites），并过风控冷却/单飞锁/每日额度。标题 ≤30 字可空（超长报错不静默截断）；正文上限按页面实际（未实测，保守 1000 字，超限报错）；图 2–35 张（本地路径，必须是 dataDir 或 settings.imageRoots 下的普通文件，拒绝符号链接/目录，校验图片魔数，单张 ≤20MB）。点「发布」后等 /content/manage 或「发布成功」：这只代表提交/审核中，插件保守判定 verified:false。',
+      '发一条抖音图文作品。默认干跑（dry=true，只做本地校验不发布、不开页面）；真实发布需 dry:false + confirm:true，且面板「写闸门」已打开（allowWrites），并过风控冷却/单飞锁/每日额度。标题 ≤30 字可空（超长报错不静默截断）；正文上限按页面实际（未实测，保守 1000 字，超限报错）；图 1–35 张（2026-12-20 只读 DOM 校准：发布页写「最多支持上传35张图片，图片格式不支持gif格式」，gif 拒收；本地路径必须是 dataDir 或 settings.imageRoots 下的普通文件，拒绝符号链接/目录，校验图片魔数，单张 ≤20MB）。上传走 input[type=file][accept*="image"]（页面同时有视频 input，不能取第一个）；点「发布」后等 /content/manage 或「发布成功」，再只读核对内容管理页「作品 (N)」计数——这只代表提交/审核中，插件保守判定 verified:false；真实上传/编辑器/发布键未经真机确认（unverified），失败带 code（如 ERR_IMAGE_TAB_MISSING/ERR_UPLOAD_TIMEOUT/ERR_PUBLISH_TIMEOUT）+诊断。',
     parameters: toToolParameters({
       title: { type: 'string', description: '作品标题，≤30 字（可空；超长直接报错）' },
       body: { type: 'string', description: '作品正文，保守上限 1000 字（页面上限未实测）' },
       images: {
         type: 'array',
-        description: '本地图片路径列表，2–35 张；须位于 dataDir 或 settings.imageRoots 内（普通文件，非符号链接，单张 ≤20MB）',
+        description: '本地图片路径列表，1–35 张（页面注明不支持 gif）；须位于 dataDir 或 settings.imageRoots 内（普通文件，非符号链接，单张 ≤20MB）',
         required: true,
       },
       dry: { type: 'boolean', description: '干跑（默认 true：只做本地校验，不打开页面、不上传图片、不点发布）', default: true },
@@ -538,7 +538,7 @@ export function apply(ctx, config) {
           title: valid.title,
           bodyLength: valid.body.length,
           images: valid.images.length,
-          error: String(e?.message ?? e).slice(0, 600),
+          error: String((e?.code ? '[' + e.code + '] ' : '') + (e?.message ?? e)).slice(0, 600),
           note: '发布失败，现场摘要见 error',
         }).catch(() => {})
         throw e
@@ -552,7 +552,7 @@ export function apply(ctx, config) {
   register({
     name: 'dy_post_video',
     description:
-      '发一条抖音视频作品（1 个视频文件）。默认干跑（dry=true，只做本地校验不发布、不开页面）；真实发布需 dry:false + confirm:true + allowWrites:true，并过风控冷却/单飞锁/每日额度。标题 ≤30 字可空（超长报错）；正文同图文；视频须为 dataDir 或 settings.videoRoots 下的普通文件（拒绝符号链接/目录，校验容器魔数 MP4/MOV/AVI/WebM/MKV/FLV，大小上限默认 500MB 可配置）。上传后等标题框最长 120 秒，超时明确报错。封面后置未接入（如实注明）。点「发布」后判定保守 verified:false。',
+      '发一条抖音视频作品（1 个视频文件）。默认干跑（dry=true，只做本地校验不发布、不开页面）；真实发布需 dry:false + confirm:true + allowWrites:true，并过风控冷却/单飞锁/每日额度。标题 ≤30 字可空（超长报错）；正文同图文；视频须为 dataDir 或 settings.videoRoots 下的普通文件（拒绝符号链接/目录，校验容器魔数 MP4/MOV/AVI/WebM/MKV/FLV，大小上限默认 500MB 可配置）。2026-12-20 只读 DOM 校准：上传走 input[type=file][accept*="video"]（multiple=false，默认「发布视频」tab）。上传后等编辑器最长 120 秒，超时明确报错。封面后置未接入（如实注明）。点「发布」后等 /content/manage 或「发布成功」并只读核对管理页作品数，判定保守 verified:false；真实上传/编辑器/发布键未经真机确认（unverified），失败带 code+诊断。',
     parameters: toToolParameters({
       title: { type: 'string', description: '作品标题，≤30 字（可空；超长直接报错）' },
       body: { type: 'string', description: '作品正文，保守上限 1000 字（页面上限未实测）' },
@@ -629,7 +629,7 @@ export function apply(ctx, config) {
           title: valid.title,
           bodyLength: valid.body.length,
           videos: valid.videos.length,
-          error: String(e?.message ?? e).slice(0, 600),
+          error: String((e?.code ? '[' + e.code + '] ' : '') + (e?.message ?? e)).slice(0, 600),
           note: '发布失败，现场摘要见 error',
         }).catch(() => {})
         throw e
@@ -1346,7 +1346,7 @@ function mountRoutes(server, deps) {
         title: valid.title,
         bodyLength: valid.body.length,
         ...(isVideo ? { videos: valid.videos.length } : { images: valid.images.length }),
-        error: String(e?.message ?? e).slice(0, 600),
+        error: String((e?.code ? '[' + e.code + '] ' : '') + (e?.message ?? e)).slice(0, 600),
         note: '发布失败，现场摘要见 error',
       }).catch(() => {})
       stateCache = { at: 0, value: null }

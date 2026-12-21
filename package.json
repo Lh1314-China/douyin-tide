@@ -1,6 +1,6 @@
 {
   "name": "douyin-tide",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "抖音潮 —— 把抖音接进 DSH：搜索、视频/图文作品详情、评论、博主、发现流、图文与视频作品发布（CDP，默认干跑）、点赞/收藏/评论（默认关）、巡检历史/记忆/日记、模型线路自动发现、风控熔断、总闸/静默时段与负责会话唤醒；专用 Edge profile 与调试端口，零 npm 依赖。",
   "type": "module",
   "main": "./index.js",
@@ -33,7 +33,7 @@
       "inject": []
     },
     "compatibility": {
-      "dsh": ">=0.2.1-rc.2 <0.5.0",
+      "dsh": ">=0.3.0-rc.4 <0.5.0",
       "node": ">=22",
       "profiles": [
         "desktop",
@@ -43,7 +43,7 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.2.1-rc.2 <0.5.0"
+    "dsh": ">=0.3.0-rc.4 <0.5.0"
   },
   "author": "Lh1314-China",
   "license": "MIT",
